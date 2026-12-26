@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://europe-ebike-sales-store.netlify.app/sitemap.xml

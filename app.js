@@ -1,235 +1,59 @@
-const PRODUCTS=[
- {
-  "name": "City E-Bike \u2014 Step-Through",
-  "cat": "E-Bikes",
-  "img": "images/city-ebike.jpg",
-  "desc": "EU-legal 250W pedal-assist, 25 km/h. Comfort city riding, rack and lights ready."
- },
- {
-  "name": "City E-Bike \u2014 Commuter",
-  "cat": "E-Bikes",
-  "img": "images/hero-city.jpg",
-  "desc": "EU-legal 250W pedal-assist, 25 km/h. Daily commuting in DE / NL / FR / BE / AT."
- },
- {
-  "name": "Trekking E-Bike",
-  "cat": "E-Bikes",
-  "img": "images/trekking.jpg",
-  "desc": "Longer rides, mixed paths. Confirm motor, battery and frame size with supplier."
- },
- {
-  "name": "Cargo E-Bike \u2014 Family",
-  "cat": "E-Bikes",
-  "img": "images/cargo.jpg",
-  "desc": "Carry children and shopping. Confirm load rating and child-seat fitment before order."
- },
- {
-  "name": "Folding E-Bike",
-  "cat": "E-Bikes",
-  "img": "images/folding.jpg",
-  "desc": "Train + bike commuting, small storage. Confirm folded size and weight."
- },
- {
-  "name": "E-MTB \u2014 Trail",
-  "cat": "E-Bikes",
-  "img": "images/mtb.jpg",
-  "desc": "Trail riding. Confirm suspension, tyre size and motor system."
- },
- {
-  "name": "Brake Pads \u2014 Disc",
-  "cat": "Braking",
-  "img": "images/brake-caliper.jpg",
-  "desc": "Match pad shape to caliper model exactly before ordering."
- },
- {
-  "name": "Brake Disc / Rotor",
-  "cat": "Braking",
-  "img": "images/brake-disc.jpg",
-  "desc": "Confirm diameter, mount type and thickness."
- },
- {
-  "name": "Brake Caliper Service Kit",
-  "cat": "Braking",
-  "img": "images/workshop.jpg",
-  "desc": "Seals and service parts. Confirm caliper model and fluid type."
- },
- {
-  "name": "E-Bike Chain",
-  "cat": "Drivetrain",
-  "img": "images/chain.jpg",
-  "desc": "Confirm speed count and chain length. E-bike rated chain recommended."
- },
- {
-  "name": "Cassette",
-  "cat": "Drivetrain",
-  "img": "images/cassette.jpg",
-  "desc": "Confirm speeds, range and freehub type."
- },
- {
-  "name": "Chainring",
-  "cat": "Drivetrain",
-  "img": "images/chain.jpg",
-  "desc": "Confirm BCD, teeth count and motor system compatibility."
- },
- {
-  "name": "Derailleur Hanger",
-  "cat": "Drivetrain",
-  "img": "images/workshop.jpg",
-  "desc": "Frame-specific part. Send a photo of your hanger to confirm."
- },
- {
-  "name": "Tyre \u2014 City / Trekking",
-  "cat": "Tyres & Tubes",
-  "img": "images/wheel.jpg",
-  "desc": "Confirm wheel size, width and puncture protection level."
- },
- {
-  "name": "Tyre \u2014 MTB / Gravel",
-  "cat": "Tyres & Tubes",
-  "img": "images/tyre.jpg",
-  "desc": "Confirm size, tread and tubeless compatibility."
- },
- {
-  "name": "Inner Tube",
-  "cat": "Tyres & Tubes",
-  "img": "images/wheel.jpg",
-  "desc": "Confirm valve type and tyre size range."
- },
- {
-  "name": "Charger \u2014 36V",
-  "cat": "Electrical",
-  "img": "images/tools.jpg",
-  "desc": "Exact voltage, amps and connector must match your battery. Photo confirmation required."
- },
- {
-  "name": "Charger \u2014 48V",
-  "cat": "Electrical",
-  "img": "images/tools.jpg",
-  "desc": "Exact voltage, amps and connector must match your battery. Photo confirmation required."
- },
- {
-  "name": "Display / Controller",
-  "cat": "Electrical",
-  "img": "images/workshop.jpg",
-  "desc": "Proprietary parts. Confirm brand, model and connector before ordering."
- },
- {
-  "name": "U-Lock",
-  "cat": "Security",
-  "img": "images/lock.jpg",
-  "desc": "High-security locking for city parking. Confirm shackle size."
- },
- {
-  "name": "Chain Lock",
-  "cat": "Security",
-  "img": "images/lock.jpg",
-  "desc": "Flexible locking around posts and racks."
- },
- {
-  "name": "Front Light",
-  "cat": "Lights",
-  "img": "images/lights.jpg",
-  "desc": "Confirm mount, brightness and battery or dynamo power."
- },
- {
-  "name": "Rear Light",
-  "cat": "Lights",
-  "img": "images/lights.jpg",
-  "desc": "Confirm mount and power source."
- },
- {
-  "name": "Rear Rack",
-  "cat": "Cargo & Racks",
-  "img": "images/cargo.jpg",
-  "desc": "Confirm frame mounts and load rating."
- },
- {
-  "name": "Pannier Bags",
-  "cat": "Cargo & Racks",
-  "img": "images/cargo.jpg",
-  "desc": "Confirm rack fit and waterproof level."
- },
- {
-  "name": "Child Seat",
-  "cat": "Cargo & Racks",
-  "img": "images/cargo.jpg",
-  "desc": "Confirm child weight limit, mount type and safety standard."
- },
- {
-  "name": "Saddle \u2014 Comfort",
-  "cat": "Comfort",
-  "img": "images/rider.jpg",
-  "desc": "Width and riding position matter. Ask for fitting help."
- },
- {
-  "name": "Grips",
-  "cat": "Comfort",
-  "img": "images/rider.jpg",
-  "desc": "Confirm handlebar diameter and lock-on type."
- },
- {
-  "name": "Pedals",
-  "cat": "Comfort",
-  "img": "images/mtb.jpg",
-  "desc": "Confirm thread size and shoe type."
- },
- {
-  "name": "Mudguards",
-  "cat": "Accessories",
-  "img": "images/wheel.jpg",
-  "desc": "Confirm wheel size and tyre clearance."
- },
- {
-  "name": "Kickstand",
-  "cat": "Accessories",
-  "img": "images/lock.jpg",
-  "desc": "Confirm mount type and load rating."
- },
- {
-  "name": "Phone Mount",
-  "cat": "Accessories",
-  "img": "images/hero-city.jpg",
-  "desc": "Confirm phone size and handlebar diameter."
- },
- {
-  "name": "Mirror",
-  "cat": "Accessories",
-  "img": "images/city-ebike.jpg",
-  "desc": "Confirm left/right and handlebar fit."
- },
- {
-  "name": "Repair Kit & Pump",
-  "cat": "Tools",
-  "img": "images/tools.jpg",
-  "desc": "Puncture repair, multi-tool and pump for home and road."
- },
- {
-  "name": "Workshop Tool Set",
-  "cat": "Tools",
-  "img": "images/workshop.jpg",
-  "desc": "Home mechanic tools. Confirm tool list before ordering."
- },
- {
-  "name": "Cleaning & Chain Care",
-  "cat": "Tools",
-  "img": "images/chain.jpg",
-  "desc": "Cleaner, lubricant and brushes for drivetrain care."
- }
-];
-const grid=document.getElementById('grid'),q=document.getElementById('q'),cat=document.getElementById('cat'),count=document.getElementById('count'),dlg=document.getElementById('dlg');
-const extras=['images/workshop.jpg','images/europe-street.jpg','images/rider.jpg','images/tools.jpg'];
-function render(){
- const term=q.value.toLowerCase(),c=cat.value;
- const list=PRODUCTS.filter(p=>(!c||p.cat===c)&&(!term||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(term)));
- grid.innerHTML=list.map((p,i)=>`<article class="card"><img loading="lazy" src="${p.img}" alt="Clear example photo: ${p.name}" onclick="openP('${p.name.replace(/'/g,"")}')">
- <div class="p"><span class="tag">${p.cat}</span><h3>${p.name}</h3><p class="muted">${p.desc}</p>
- <p class="price">Price on confirmation</p><button class="btn" onclick="openP('${p.name.replace(/'/g,"")}')">View images</button></div></article>`).join('');
- count.textContent=list.length+' products shown';
-}
-function openP(name){const p=PRODUCTS.find(x=>x.name===name);if(!p)return;
- document.getElementById('dname').textContent=p.name;document.getElementById('ddesc').textContent=p.desc;
- const imgs=[p.img,...extras.filter(e=>e!==p.img).slice(0,3)];
- const labels=['Main','Angle / fitted','Detail','In use'];
- document.getElementById('dimgs').innerHTML=imgs.map((src,i)=>`<figure><img loading="lazy" src="${src}" alt="Clear example photo ${labels[i]} for ${p.name}"><figcaption>${labels[i]} — example photo</figcaption></figure>`).join('');
- dlg.showModal();}
-q.addEventListener('input',render);cat.addEventListener('change',render);render();
+
+(function(){"use strict";
+var ham=document.getElementById('hamburger'),drawer=document.getElementById('drawer'),
+scrim=document.getElementById('scrim'),closeBtn=document.getElementById('drawerClose');
+function setDrawer(open){if(!drawer)return;drawer.classList.toggle('open',open);
+drawer.setAttribute('aria-hidden',open?'false':'true');
+if(ham){ham.setAttribute('aria-expanded',open?'true':'false');ham.setAttribute('aria-label',open?'Close menu':'Open menu');}
+if(scrim)scrim.classList.toggle('show',open);}
+if(ham)ham.addEventListener('click',function(){setDrawer(!drawer.classList.contains('open'));});
+if(closeBtn)closeBtn.addEventListener('click',function(){setDrawer(false);});
+if(scrim)scrim.addEventListener('click',function(){setDrawer(false);});
+if(drawer)drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setDrawer(false);});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false);});
+var products=window.PRODUCTS||[],bySku={};products.forEach(function(p){bySku[p.sku]=p;});
+var grid=document.getElementById('grid');if(!grid)return;
+var cards=Array.prototype.slice.call(grid.querySelectorAll('.card'));
+var q=document.getElementById('q'),cat=document.getElementById('cat'),sort=document.getElementById('sort'),count=document.getElementById('count');
+function eur(n){return n===0?'Enquiry only':'€'+n.toLocaleString('en-IE',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function apply(){var term=(q.value||'').toLowerCase(),c=cat.value,shown=0;
+cards.forEach(function(card){var ok=(!c||card.dataset.cat===c)&&(!term||card.dataset.name.indexOf(term)>-1||card.dataset.sku.toLowerCase().indexOf(term)>-1);
+card.style.display=ok?'':'none';if(ok)shown++;});
+if(sort.value){cards.slice().sort(function(a,b){
+if(sort.value==='low')return(+a.dataset.price)-(+b.dataset.price);
+if(sort.value==='high')return(+b.dataset.price)-(+a.dataset.price);
+return a.dataset.name.localeCompare(b.dataset.name);}).forEach(function(card){grid.appendChild(card);});}
+count.textContent='Showing '+shown+' of '+cards.length+' products';
+document.querySelectorAll('[data-chip]').forEach(function(ch){ch.classList.toggle('active',ch.dataset.chip===c);});}
+[q,cat,sort].forEach(function(el){el.addEventListener('input',apply);el.addEventListener('change',apply);});
+document.querySelectorAll('[data-chip]').forEach(function(ch){ch.addEventListener('click',function(){cat.value=ch.dataset.chip;apply();document.getElementById('shop').scrollIntoView({behavior:'smooth'});});});
+document.querySelectorAll('[data-catlink]').forEach(function(a){a.addEventListener('click',function(){cat.value=a.dataset.catlink;apply();});});
+var params=new URLSearchParams(location.search);if(params.get('q'))q.value=params.get('q');apply();
+var dialog=document.getElementById('productDialog'),body=document.getElementById('dialogBody');
+document.getElementById('dialogClose').addEventListener('click',function(){dialog.close();});
+grid.addEventListener('click',function(e){var v=e.target.closest('[data-view]'),a=e.target.closest('[data-add]');
+if(v){var p=bySku[v.dataset.view];
+body.innerHTML='<span class="cat">'+p.category+'</span><h2>'+p.name+'</h2><p class="sku">SKU '+p.sku+'</p>'+
+'<div class="dialog-gallery">'+p.gallery.map(function(g,i){return '<img loading="lazy" src="'+g+'" alt="'+p.name+' clear example photo '+(i+1)+'">';}).join('')+'</div>'+
+'<p>'+p.desc+'</p><p class="price">'+eur(p.price)+'</p>'+
+'<p class="muted">Indicative Europe market price incl. VAT — final price, stock and shipping confirmed before payment. Example photos; real supplier photos before trading. Compatibility confirmed by brand, model and motor before payment.</p>'+
+'<button class="btn" data-add="'+p.sku+'">Add to enquiry</button>';dialog.showModal();}
+if(a)addToCart(a.dataset.add);});
+body.addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){addToCart(a.dataset.add);dialog.close();}});
+var cart={};try{cart=JSON.parse(localStorage.getItem('ebikeEnquiry')||'{}');}catch(e){cart={};}
+function save(){try{localStorage.setItem('ebikeEnquiry',JSON.stringify(cart));}catch(e){}}
+function renderCart(){var box=document.getElementById('cartItems'),total=0,n=0,html='';
+Object.keys(cart).forEach(function(sku){var p=bySku[sku];if(!p)return;var qty=cart[sku];n+=qty;total+=p.price*qty;
+html+='<div class="cart-row"><span>'+p.name+' × '+qty+'</span><span>'+eur(p.price*qty)+' <button data-remove="'+sku+'" aria-label="Remove item">✕</button></span></div>';});
+box.innerHTML=html||'<p class="muted">Your enquiry list is empty. Add products above.</p>';
+document.getElementById('cartTotal').textContent=eur(total);document.getElementById('cartCount').textContent=n;}
+function addToCart(sku){cart[sku]=(cart[sku]||0)+1;save();renderCart();document.getElementById('cart').scrollIntoView({behavior:'smooth'});}
+document.getElementById('cartItems').addEventListener('click',function(e){var r=e.target.closest('[data-remove]');
+if(r){delete cart[r.dataset.remove];save();renderCart();}});
+var cartBtn=document.getElementById('cartBtn');
+if(cartBtn)cartBtn.addEventListener('click',function(){document.getElementById('cart').scrollIntoView({behavior:'smooth'});});
+renderCart();
+document.getElementById('enquiryForm').addEventListener('submit',function(e){e.preventDefault();
+var items=Object.keys(cart).map(function(sku){return bySku[sku].name+' ('+sku+') x'+cart[sku];}).join('; ');
+document.getElementById('enquiryNote').textContent='Enquiry prepared with '+Object.keys(cart).length+' product line(s): '+(items||'empty')+'. Store email is to be confirmed before launch, so nothing was sent yet. Final price, stock, shipping and payment confirmed by email before any payment.';});
+})();
