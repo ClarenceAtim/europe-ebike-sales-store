@@ -37,21 +37,32 @@ body.innerHTML='<span class="cat">'+p.category+'</span><h2>'+p.name+'</h2><p cla
 '<div class="dialog-gallery">'+p.gallery.map(function(g,i){return '<img loading="lazy" src="'+g+'" alt="'+p.name+' clear example photo '+(i+1)+'">';}).join('')+'</div>'+
 '<p>'+p.desc+'</p><p class="price">'+eur(p.price)+'</p>'+
 '<p class="muted">Indicative Europe market price incl. VAT — final price, stock and shipping confirmed before payment. Example photos; real supplier photos before trading. Compatibility confirmed by brand, model and motor before payment.</p>'+
-'<button class="btn" data-add="'+p.sku+'">Add to enquiry</button>';dialog.showModal();}
+'<div class="qty-row"><label for="qtyInput">Quantity</label><input id="qtyInput" type="number" min="1" max="99" value="1"></div>'+
+'<button class="btn" data-addqty="'+p.sku+'">Add to enquiry</button>';dialog.showModal();}
 if(a)addToCart(a.dataset.add);});
-body.addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){addToCart(a.dataset.add);dialog.close();}});
+body.addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){addToCart(a.dataset.add);dialog.close();}
+var aq=e.target.closest('[data-addqty]');if(aq){var n=Math.max(1,Math.min(99,parseInt(document.getElementById('qtyInput').value)||1));
+for(var i=0;i<n;i++)cart[aq.dataset.addqty]=(cart[aq.dataset.addqty]||0)+1;save();renderCart();dialog.close();setCart(true);}});
 var cart={};try{cart=JSON.parse(localStorage.getItem('ebikeEnquiry')||'{}');}catch(e){cart={};}
 function save(){try{localStorage.setItem('ebikeEnquiry',JSON.stringify(cart));}catch(e){}}
 function renderCart(){var box=document.getElementById('cartItems'),total=0,n=0,html='';
 Object.keys(cart).forEach(function(sku){var p=bySku[sku];if(!p)return;var qty=cart[sku];n+=qty;total+=p.price*qty;
 html+='<div class="cart-row"><span>'+p.name+' × '+qty+'</span><span>'+eur(p.price*qty)+' <button data-remove="'+sku+'" aria-label="Remove item">✕</button></span></div>';});
 box.innerHTML=html||'<p class="muted">Your enquiry list is empty. Add products above.</p>';
-document.getElementById('cartTotal').textContent=eur(total);document.getElementById('cartCount').textContent=n;}
-function addToCart(sku){cart[sku]=(cart[sku]||0)+1;save();renderCart();document.getElementById('cart').scrollIntoView({behavior:'smooth'});}
+document.getElementById('cartTotal').textContent=eur(total);document.getElementById('cartCount').textContent=n;var di=document.getElementById('cartDrawerItems'),dt=document.getElementById('cartDrawerTotal');if(di)di.innerHTML=html||'<p class="muted">Your enquiry list is empty.</p>';if(dt)dt.textContent=eur(total);}
+function addToCart(sku){cart[sku]=(cart[sku]||0)+1;save();renderCart();if(typeof setCart==='function')setCart(true);}
 document.getElementById('cartItems').addEventListener('click',function(e){var r=e.target.closest('[data-remove]');
 if(r){delete cart[r.dataset.remove];save();renderCart();}});
 var cartBtn=document.getElementById('cartBtn');
-if(cartBtn)cartBtn.addEventListener('click',function(){document.getElementById('cart').scrollIntoView({behavior:'smooth'});});
+var cartDrawer=document.getElementById('cartDrawer');
+function setCart(open){if(!cartDrawer)return;cartDrawer.classList.toggle('open',open);cartDrawer.setAttribute('aria-hidden',open?'false':'true');if(scrim)scrim.classList.toggle('show',open);}
+if(cartBtn)cartBtn.addEventListener('click',function(){setCart(true);});
+var cdc=document.getElementById('cartDrawerClose');if(cdc)cdc.addEventListener('click',function(){setCart(false);});
+var cdg=document.getElementById('cartDrawerGo');if(cdg)cdg.addEventListener('click',function(){setCart(false);});
+if(scrim)scrim.addEventListener('click',function(){setCart(false);});
+var hq=document.getElementById('headerQ');
+if(hq)hq.addEventListener('input',function(){q.value=hq.value;apply();});
+if(hq)hq.addEventListener('keydown',function(e){if(e.key==='Enter'){document.getElementById('shop').scrollIntoView({behavior:'smooth'});}});
 renderCart();
 document.getElementById('enquiryForm').addEventListener('submit',function(e){e.preventDefault();
 var items=Object.keys(cart).map(function(sku){return bySku[sku].name+' ('+sku+') x'+cart[sku];}).join('; ');
