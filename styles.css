@@ -115,3 +115,10 @@ dialog h2{margin:.3rem 2rem .3rem 0}
 .model .card-btns .btn{flex:1 1 46%;text-align:center}
 a.cart-icon{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 @media(max-width:420px){.card-btns{flex-direction:row}.card-btns .btn{flex:1 1 46%}.btn.small{width:auto}}
+
+/* studio photos 2026-12-28 */
+.card img,.dlg-main,.thumb img,.tile img,.gallery img,.model img{background:#fff;object-fit:contain}
+.hero img{background:#fff;object-fit:contain;max-height:520px}
+.dlg-main{cursor:zoom-in;transition:transform .25s ease}
+.dlg-main.zoomed{transform:scale(1.9);cursor:zoom-out}
+.dlg-zoom-hint{font-size:.8rem;color:#667;margin:.25rem 0 0}

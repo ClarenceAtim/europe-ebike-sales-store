@@ -105,3 +105,6 @@ All photos are clear example photos from Unsplash, to be replaced by real suppli
 - `images/pool-rider-4.jpg` — Photo by Urban Vintage on Unsplash (https://unsplash.com/photos/person-cycling-on-road-distance-with-mountain-during-daytime-VfUN94cUy4o) — 1000x664, 79 KB
 - `images/pool-rider-5.jpg` — Photo by Oleg Kukharuk on Unsplash (https://unsplash.com/photos/a-man-riding-a-bike-down-a-street-aKrqZqpZgDE) — 1000x667, 70 KB
 - `images/pool-rider-6.jpg` — Photo by paolo candelo on Unsplash (https://unsplash.com/photos/time-lapse-photography-of-three-men-cycling-53B17GiIhTA) — 1000x614, 83 KB
+
+## Studio product photos (2026-12-28)
+Product photos under images/studio/ are original generated studio-style product images (whole product on white background, colour variants and detail crops derived from them). They are product-type studio images; exact unit confirmed before payment. No retailer or manufacturer photography is used.

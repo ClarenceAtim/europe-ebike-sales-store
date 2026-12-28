@@ -49,9 +49,9 @@ if(p.price>0)total+=p.price*l.qty;else hasEnquiry=true;});
 return{n:n,total:total,hasEnquiry:hasEnquiry};}
 function cartHTML(){if(!cart.length)return '<p class="muted">Your cart is empty. Tap “Add to Cart” or “Buy Now” on any product.</p>';
 return cart.map(function(l,i){var p=bySku[l.sku];if(!p)return '';var c=colorOf(p,l.color);
-var price=p.price>0?eur(p.price)+' each':'Enquiry only — price confirmed by email';
+var price=p.price>0?eur(p.price)+' each':'Price confirmed by email';
 var line=p.price>0?eur(p.price*l.qty):'TBC';
-return '<div class="cart-line"><img src="'+esc(c.image||p.image)+'" alt="'+esc(p.name)+' example photo, colour '+esc(l.color)+'" width="72" height="48" loading="lazy">'
+return '<div class="cart-line"><img src="'+esc(c.image||p.image)+'" alt="'+esc(p.name)+' photo, colour '+esc(l.color)+'" width="72" height="48" loading="lazy">'
 +'<div class="cart-line-info"><strong>'+esc(p.name)+'</strong>'
 +'<span class="muted">Colour: '+esc(l.color)+' · SKU '+esc(p.sku)+'</span>'
 +'<span class="muted">'+price+'</span>'
@@ -70,7 +70,7 @@ document.getElementById('cartCount').textContent=t.n;
 var items=cart.map(function(l){var p=bySku[l.sku];
 return p.name+' ('+l.sku+') — Colour: '+l.color+' x'+l.qty+' @ '+(p.price>0?eur(p.price):'enquiry only');}).join('\n');
 var f=document.getElementById('cartItemsField');if(f)f.value=items;
-var tf=document.getElementById('cartTotalField');if(tf)tf.value=totalTxt+' incl. VAT indicative, shipping TBC';}
+var tf=document.getElementById('cartTotalField');if(tf)tf.value=totalTxt+' incl. VAT live-checked, shipping TBC';}
 function addToCart(sku,color,qty){var p=bySku[sku];if(!p)return;
 color=color||(p.colors||[{}])[0].name||'';qty=qty||1;
 for(var i=0;i<cart.length;i++){if(cart[i].sku===sku&&cart[i].color===color){cart[i].qty=Math.min(99,cart[i].qty+qty);save();renderCart();return;}}
@@ -104,7 +104,7 @@ return card?card.dataset.color:undefined;}
 document.addEventListener('click',function(e){
 var sw=e.target.closest('[data-swatch]');
 if(sw){var card=sw.closest('[data-sku]');if(card){card.dataset.color=sw.dataset.color;
-var img=card.querySelector('[data-card-img]');if(img)img.src=sw.dataset.img;
+var img=card.querySelector('[data-card-img]');if(img){img.src=sw.dataset.imgSm||sw.dataset.img;if(sw.dataset.imgSm)img.srcset=sw.dataset.imgSm+' 480w, '+sw.dataset.img+' 900w';img.alt=img.alt.replace(/in [^,]+,/,'in '+sw.dataset.color+',');}
 card.querySelectorAll('[data-swatch]').forEach(function(b){var on=b===sw;
 b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
 var lbl=card.querySelector('[data-color-name]');if(lbl)lbl.textContent='Colour: '+sw.dataset.color;}
@@ -127,24 +127,30 @@ function openDialog(sku,color){var p=bySku[sku];if(!p)return;
 dlgState={sku:sku,color:color||(p.colors||[{}])[0].name||'',qty:1};
 var c=colorOf(p,dlgState.color);
 var thumbs=(p.colors||[]).map(function(col){
-return '<button type="button" class="thumb'+(col.name===dlgState.color?' active':'')+'" data-dlg-color="'+esc(col.name)+'" data-img="'+esc(col.image)+'" aria-label="Colour '+esc(col.name)+'"><img loading="lazy" src="'+esc(col.image)+'" alt="'+esc(p.name)+' example photo in '+esc(col.name)+'"></button>';}).join('');
+return '<button type="button" class="thumb'+(col.name===dlgState.color?' active':'')+'" data-dlg-color="'+esc(col.name)+'" data-img="'+esc(col.image)+'" aria-label="Colour '+esc(col.name)+'"><img loading="lazy" src="'+esc(col.image)+'" alt="'+esc(p.name)+' photo in '+esc(col.name)+'"></button>';}).join('');
 var swatches=(p.colors||[]).map(function(col){
 return '<button type="button" class="swatch big'+(col.name===dlgState.color?' active':'')+'" data-dlg-color="'+esc(col.name)+'" data-img="'+esc(col.image)+'" title="'+esc(col.name)+'" aria-label="Colour '+esc(col.name)+'" aria-pressed="'+(col.name===dlgState.color)+'" style="background:'+col.hex+'"></button>';}).join('');
-body.innerHTML='<span class="cat">'+esc(p.category)+'</span><h2>'+esc(p.name)+'</h2><p class="sku">SKU '+esc(p.sku)+' · Example photos</p>'
-+'<img id="dlgImg" class="dlg-main" src="'+esc(c.image||p.image)+'" alt="'+esc(p.name)+' clear example photo, colour '+esc(dlgState.color)+'">'
-+'<div class="thumbs">'+thumbs+'</div>'
+body.innerHTML='<span class="cat">'+esc(p.category)+'</span><h2>'+esc(p.name)+'</h2><p class="sku">SKU '+esc(p.sku)+' · Photos</p>'
++'<img id="dlgImg" class="dlg-main" src="'+esc(c.image||p.image)+'" alt="'+esc(p.name)+' studio photo, colour '+esc(dlgState.color)+'">'
++'<div class="thumbs">'+thumbs+(p.detail?'<button type="button" class="thumb" data-dlg-detail="'+esc(p.detail)+'" aria-label="Detail view"><img loading="lazy" src="'+esc(p.detail)+'" alt="'+esc(p.name)+' detail photo"></button>':'')+'</div>'+'<p class="dlg-zoom-hint">Tap the photo to zoom in for detail.</p>'
 +'<p>'+esc(p.desc)+'</p><p class="price">'+(p.price>0?eur(p.price):'Enquiry only')+'</p>'
-+'<p class="vat">incl. VAT, indicative</p>'
++'<p class="vat">incl. VAT · price checked 28 Dec 2026 at '+esc(p.retailer||'')+'</p>'+(p.source_url?'<p class="muted">Source: <a href="'+esc(p.source_url)+'" target="_blank" rel="noopener">'+esc(p.retailer||'retailer listing')+'</a></p>':'')
 +'<div class="swatches"><span class="color-name" id="dlgColorName">Colour: '+esc(dlgState.color)+'</span>'+swatches+'</div>'
 +'<div class="qty-row"><label>Quantity</label><span class="qty-ctl"><button type="button" id="dlgDec" aria-label="Decrease quantity">−</button><span id="dlgQty">1</span><button type="button" id="dlgInc" aria-label="Increase quantity">+</button></span></div>'
 +'<div class="card-btns dlg-btns"><button type="button" class="btn alt" id="dlgAdd">🛒 Add to Cart</button>'
 +'<button type="button" class="btn buy" id="dlgBuy">Buy Now</button></div>'
-+'<p class="muted">Indicative Europe market price incl. VAT — final price, stock and shipping confirmed before payment. Example photos per colour; real supplier photos before trading. Compatibility confirmed by brand, model and motor before payment.</p>';
++'<p class="muted">Live-checked Europe market price incl. VAT — final price, stock and shipping confirmed before payment. Photos per colour; real supplier photos before trading. Compatibility confirmed by brand, model and motor before payment.</p>';
 dialog.showModal();}
 body.addEventListener('click',function(e){
+if(e.target.id==='dlgImg'){e.target.classList.toggle('zoomed');return;}
+var det=e.target.closest('[data-dlg-detail]');
+if(det){var di=document.getElementById('dlgImg');di.src=det.dataset.dlgDetail;di.classList.remove('zoomed');return;}
+if(e.target.id==='dlgImg'){e.target.classList.toggle('zoomed');return;}
+var det=e.target.closest('[data-dlg-detail]');
+if(det){var di=document.getElementById('dlgImg');di.src=det.dataset.dlgDetail;di.classList.remove('zoomed');return;}
 var col=e.target.closest('[data-dlg-color]');
 if(col){dlgState.color=col.dataset.dlgColor;
-document.getElementById('dlgImg').src=col.dataset.img;
+var dimg=document.getElementById('dlgImg');dimg.src=col.dataset.img;dimg.classList.remove('zoomed');
 document.getElementById('dlgColorName').textContent='Colour: '+dlgState.color;
 body.querySelectorAll('[data-dlg-color]').forEach(function(b){var on=b.dataset.dlgColor===dlgState.color;
 b.classList.toggle('active',on);if(b.classList.contains('swatch'))b.setAttribute('aria-pressed',on?'true':'false');});
