@@ -19,7 +19,7 @@
 | Urban Arrow Family | Cargo E-Bikes | 4999.00 | Urban Arrow (manufacturer) | https://www.urbanarrow.com/family-bikes/family |
 | Tern GSD S10 | Cargo E-Bikes | 5999.00 | Tern Store EU West | https://euwest.ternbicycles.com/products/tern-gsd-s10?variant=42189366984878 |
 | Babboe Curve M | Cargo E-Bikes | 4999.00 | Babboe (babboe.fi) | https://www.babboe.fi/babboe-curve-m |
-| Riese & Müller Load4 75 EASY | Cargo E-Bikes | 7250.00 | Greenaer (Ireland) | https://www.greenaer.ie/bikes/electric-bikes/riese-and-muller-load4-75-easy__277893 |
+| Riese & Müller Load4 75 EASY | Cargo E-Bikes | 6199.00 | eLastenrad.at (checked 2026-12-29) | https://www.elastenrad.at/riese-mueller-load-75/ |
 | Brompton Electric C Line | Folding E-Bikes | 3799.00 | Brompton Belgium (manufacturer) | https://be.brompton.com/electric-bikes |
 | Brompton Electric G Line | Folding E-Bikes | 4299.00 | Brompton Belgium (manufacturer) | https://be.brompton.com/electric-bikes |
 | Tern Vektron S10 Performance | Folding E-Bikes | 3765.00 | GreatEbike.eu | https://greatebike.eu/tern-vektron-s10-performance |
